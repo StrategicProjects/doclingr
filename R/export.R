@@ -71,7 +71,7 @@ as_json <- function(x, ...) {
 #' @export
 as_json.docling_document <- function(x, ...) {
   check_docling_document(x)
-  py_call_method(x$document, "export_to_dict", ...)
+  py_call_method(x$document, "export_to_dict", ..., .safe_ints = TRUE)
 }
 
 #' @rdname docling_export

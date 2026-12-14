@@ -29,7 +29,11 @@ test_that("round-trip conversion works when docling is installed", {
   doc <- docling_convert(src)
   expect_s3_class(doc, "docling_document")
   expect_type(as_markdown(doc), "character")
-  expect_type(as_json(doc), "list")
+  json <- as_json(doc)
+  expect_type(json, "list")
+  # 64-bit hash must arrive as a positive double, not a truncated integer (#4)
+  expect_type(json$origin$binary_hash, "double")
+  expect_gt(json$origin$binary_hash, 0)
 
   tbls <- docling_tables(doc)
   expect_type(tbls, "list")
