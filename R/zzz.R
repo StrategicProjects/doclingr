@@ -49,3 +49,27 @@ py_docling <- function(module = NULL) {
   full <- if (is.null(module)) "docling" else paste0("docling.", module)
   py_import(full)
 }
+
+#' Call a method on a Python object without materialising it in R
+#'
+#' `obj$method(...)` makes 'reticulate' wrap the bound method as an R function,
+#' which inspects its Python signature. On Windows that inspection overflows
+#' for methods whose defaults are `sys.maxsize` (C `long` is 32-bit there), as
+#' in `DocumentConverter.convert()` and `DoclingDocument.export_to_markdown()`.
+#' Dispatching through a small Python-side helper keeps the method in Python.
+#'
+#' @param obj A Python object.
+#' @param method Name of the method to call.
+#' @param ... Arguments passed on to the method.
+#' @return The method's result, converted to R when possible.
+#' @noRd
+py_call_method <- function(obj, method, ...) {
+  caller <- .doclingr[[".method_caller"]]
+  if (is.null(caller)) {
+    caller <- reticulate::py_eval(
+      "lambda _obj, _method, *args, **kwargs: getattr(_obj, _method)(*args, **kwargs)"
+    )
+    assign(".method_caller", caller, envir = .doclingr)
+  }
+  caller(obj, method, ...)
+}

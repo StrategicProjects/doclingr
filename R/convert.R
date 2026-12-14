@@ -70,11 +70,11 @@ docling_convert <- function(source,
   )
 
   if (length(source) == 1) {
-    result <- converter$convert(source)
+    result <- py_call_method(converter, "convert", source)
     return(new_docling_document(result$document, source))
   }
 
-  results <- reticulate::iterate(converter$convert_all(as.list(source)))
+  results <- reticulate::iterate(py_call_method(converter, "convert_all", as.list(source)))
   docs <- Map(function(res, src) new_docling_document(res$document, src),
               results, source)
   structure(stats::setNames(docs, source), class = "docling_document_list")

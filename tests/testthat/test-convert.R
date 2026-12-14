@@ -56,3 +56,19 @@ test_that("pipeline options build a converter", {
   conv <- build_converter(ocr = FALSE, table_mode = "fast", device = "cpu", num_threads = 2)
   expect_false(is.null(conv))
 })
+
+test_that("py_call_method dispatches without wrapping the method in R", {
+  skip_if_no_docling()
+  # Regression for #4: methods with `sys.maxsize` defaults broke signature
+  # inspection on Windows when accessed as `obj$method`.
+  reticulate::py_run_string(paste(
+    "import sys",
+    "class _DoclingrProbe:",
+    "    def run(self, source, limit: int = sys.maxsize, tag='x'):",
+    "        return f'{source}-{tag}-{limit == sys.maxsize}'",
+    sep = "\n"
+  ))
+  probe <- reticulate::py_eval("_DoclingrProbe()")
+  expect_identical(py_call_method(probe, "run", "a"), "a-x-True")
+  expect_identical(py_call_method(probe, "run", "a", tag = "y"), "a-y-True")
+})

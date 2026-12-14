@@ -32,7 +32,7 @@ as_markdown <- function(x, ...) {
 #' @export
 as_markdown.docling_document <- function(x, ...) {
   check_docling_document(x)
-  x$document$export_to_markdown(...)
+  py_call_method(x$document, "export_to_markdown", ...)
 }
 
 #' @rdname docling_export
@@ -45,7 +45,7 @@ as_text <- function(x, ...) {
 #' @export
 as_text.docling_document <- function(x, ...) {
   check_docling_document(x)
-  x$document$export_to_text(...)
+  py_call_method(x$document, "export_to_text", ...)
 }
 
 #' @rdname docling_export
@@ -58,7 +58,7 @@ as_html <- function(x, ...) {
 #' @export
 as_html.docling_document <- function(x, ...) {
   check_docling_document(x)
-  x$document$export_to_html(...)
+  py_call_method(x$document, "export_to_html", ...)
 }
 
 #' @rdname docling_export
@@ -71,7 +71,7 @@ as_json <- function(x, ...) {
 #' @export
 as_json.docling_document <- function(x, ...) {
   check_docling_document(x)
-  x$document$export_to_dict(...)
+  py_call_method(x$document, "export_to_dict", ...)
 }
 
 #' @rdname docling_export
@@ -84,5 +84,5 @@ as_doctags <- function(x, ...) {
 #' @export
 as_doctags.docling_document <- function(x, ...) {
   check_docling_document(x)
-  x$document$export_to_doctags(...)
+  py_call_method(x$document, "export_to_doctags", ...)
 }
