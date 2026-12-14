@@ -23,7 +23,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/StrategicProjects/doclingr/blob/v0.1.2/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/StrategicProjects/doclingr/blob/main/DESCRIPTION)
 
 Leite A, Wasiliew M, Vasconcelos H, Amorim C, Bezerra D, Nascimento
 Barreto J, Nunes Braz de Oliveira H (2026). *doclingr: Document
