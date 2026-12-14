@@ -1,3 +1,18 @@
+# doclingr 0.1.2
+
+* Fixed `docling_convert()` and the `as_markdown()`, `as_text()`, `as_html()`
+  and `as_doctags()` exporters failing on Windows with
+  "OverflowError: Python int too large to convert to C long". 'reticulate'
+  inspects a Python method's signature when the method is accessed from R, and
+  that inspection overflowed for Docling methods whose defaults are
+  `sys.maxsize`. These methods are now called through a Python-side helper
+  (#4, reported by Khaled Al-Shamaa).
+* `as_json()` now returns integers outside the 32-bit range (such as
+  `origin$binary_hash`) as doubles. They were previously truncated to a wrong
+  integer and, on Windows, made the next call into 'Python' fail.
+* Confirmed compatible with Docling 2.159.0 (full test suite, including a new
+  Windows run with the Python backend on GitHub Actions).
+
 # doclingr 0.1.1
 
 * `docling_chunk()` gains a `doc_items` list-column with per-item provenance:
