@@ -112,9 +112,10 @@ on an idiomatic, tidy R surface.
 
 ## Status
 
-Actively developed and heading to CRAN. The public API is settling but
-may still change before 1.0. Contributions and issues are welcome at
-<https://github.com/StrategicProjects/doclingr>.
+Available on CRAN and actively developed. The full test suite runs
+against the Docling backend on macOS and, in CI, on Windows. The public
+API is settling but may still change before 1.0. Contributions and
+issues are welcome at <https://github.com/StrategicProjects/doclingr>.
 
 ## License
 
