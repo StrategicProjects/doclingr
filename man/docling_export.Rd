@@ -46,6 +46,8 @@ method (for example \code{image_mode} for Markdown).}
 \item \code{as_text()}: a length-1 character string of plain text.
 \item \code{as_html()}: a length-1 character string of HTML.
 \item \code{as_json()}: an R list mirroring the \code{DoclingDocument} structure.
+Integers outside the 32-bit range (such as \code{origin$binary_hash}) are
+returned as doubles.
 \item \code{as_doctags()}: a length-1 character string in Docling's DocTags format.
 }
 }

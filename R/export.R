@@ -11,6 +11,8 @@
 #'   * `as_text()`: a length-1 character string of plain text.
 #'   * `as_html()`: a length-1 character string of HTML.
 #'   * `as_json()`: an R list mirroring the `DoclingDocument` structure.
+#'     Integers outside the 32-bit range (such as `origin$binary_hash`) are
+#'     returned as doubles.
 #'   * `as_doctags()`: a length-1 character string in Docling's DocTags format.
 #'
 #' @name docling_export

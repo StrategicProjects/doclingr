@@ -6,6 +6,7 @@
 <!-- badges: start -->
 [![CRAN status](https://www.r-pkg.org/badges/version/doclingr)](https://CRAN.R-project.org/package=doclingr)
 [![R-CMD-check](https://github.com/StrategicProjects/doclingr/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/StrategicProjects/doclingr/actions/workflows/R-CMD-check.yaml)
+[![backend-windows](https://github.com/StrategicProjects/doclingr/actions/workflows/backend-windows.yaml/badge.svg)](https://github.com/StrategicProjects/doclingr/actions/workflows/backend-windows.yaml)
 [![Project Status: Active](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Backend: Python via reticulate](https://img.shields.io/badge/backend-Python%20via%20reticulate-3B82F6.svg)](https://rstudio.github.io/reticulate/)
@@ -112,8 +113,9 @@ upstream parity for free; doclingr focuses on an idiomatic, tidy R surface.
 
 ## Status
 
-Actively developed and heading to CRAN. The public API is settling but may still
-change before 1.0. Contributions and issues are welcome at
+Available on CRAN and actively developed. The full test suite runs against the
+Docling backend on macOS and, in CI, on Windows. The public API is settling but
+may still change before 1.0. Contributions and issues are welcome at
 <https://github.com/StrategicProjects/doclingr>.
 
 ## License
