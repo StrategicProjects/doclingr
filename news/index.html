@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">doclingr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -38,6 +38,13 @@
       <small>Source: <a href="https://github.com/StrategicProjects/doclingr/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.1.2" id="doclingr-012">doclingr 0.1.2<a class="anchor" aria-label="anchor" href="#doclingr-012"></a></h2>
+<ul><li>Fixed <code><a href="../reference/docling_convert.html">docling_convert()</a></code> and the <code><a href="../reference/docling_export.html">as_markdown()</a></code>, <code><a href="../reference/docling_export.html">as_text()</a></code>, <code><a href="../reference/docling_export.html">as_html()</a></code> and <code><a href="../reference/docling_export.html">as_doctags()</a></code> exporters failing on Windows with “OverflowError: Python int too large to convert to C long”. ‘reticulate’ inspects a Python method’s signature when the method is accessed from R, and that inspection overflowed for Docling methods whose defaults are <code>sys.maxsize</code>. These methods are now called through a Python-side helper (<a href="https://github.com/StrategicProjects/doclingr/issues/4" class="external-link">#4</a>, reported by Khaled Al-Shamaa).</li>
+<li>
+<code><a href="../reference/docling_export.html">as_json()</a></code> now returns integers outside the 32-bit range (such as <code>origin$binary_hash</code>) as doubles. They were previously truncated to a wrong integer and, on Windows, made the next call into ‘Python’ fail.</li>
+<li>Confirmed compatible with Docling 2.159.0 (full test suite, including a new Windows run with the Python backend on GitHub Actions).</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.1.1" id="doclingr-011">doclingr 0.1.1<a class="anchor" aria-label="anchor" href="#doclingr-011"></a></h2><p class="text-muted">CRAN release: 2026-10-27</p>
 <ul><li>

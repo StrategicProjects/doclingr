@@ -27,13 +27,13 @@ Source:
 
 Leite A, Wasiliew M, Vasconcelos H, Amorim C, Bezerra D, Nascimento
 Barreto J, Nunes Braz de Oliveira H (2026). *doclingr: Document
-Intelligence via 'Docling'*. R package version 0.1.1,
+Intelligence via 'Docling'*. R package version 0.1.2,
 <https://github.com/StrategicProjects/doclingr>.
 
     @Manual{,
       title = {doclingr: Document Intelligence via 'Docling'},
       author = {André Leite and Marcos Wasiliew and Hugo Vasconcelos and Carlos Amorim and Diogo Bezerra and Júlia {Nascimento Barreto} and Hortênsia {Nunes Braz de Oliveira}},
       year = {2026},
-      note = {R package version 0.1.1},
+      note = {R package version 0.1.2},
       url = {https://github.com/StrategicProjects/doclingr},
     }
